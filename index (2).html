@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HYPERDRIVE // Süper Otomobil & Garaj Vitrini</title>
+  <style>
+    :root {
+      --bg: #06070a;
+      --surface: #101218;
+      --surface-2: #181c26;
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --silver: #e2e8f0;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(239, 68, 68, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(6, 7, 10, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 1.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .hero {
+      padding: 88px 0 64px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.08;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    h1 span {
+      color: var(--red);
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.06rem;
+      margin-bottom: 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    section {
+      padding: 52px 0;
+    }
+
+    .sec-title {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--red);
+      transform: translateY(-3px);
+    }
+
+    .card .spec-tag {
+      font-size: 0.78rem;
+      color: var(--red);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .specs {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 0.85rem;
+      color: var(--silver);
+      font-weight: 600;
+    }
+
+    .sound-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .rev-btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .rev-btn:active {
+      transform: scale(0.96);
+    }
+
+    .rpm-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .rpm-fill {
+      height: 100%;
+      width: 15%;
+      background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+      transition: width 0.25s ease-out;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">APEX<span>GARAGE</span></a>
+      <ul class="nav-links">
+        <li><a href="#garaj">Koleksiyon</a></li>
+        <li><a href="#dyno">Devir Göstergesi</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="tag-pill">Süper Otomobil & Performans</span>
+        <h1>Saf Güç, Kusursuz <span>Aerodinami.</span></h1>
+        <p>Efsanevi motor sesleri, karbon fiber gövde tasarımları ve pist rekorlarıyla otomobil dünyasının zirvesindeki makineler tek vitrinde.</p>
+        <div class="cta-row">
+          <a class="btn btn-red" href="#garaj">Garajı İncele</a>
+          <a class="btn btn-dark" href="#dyno">Motoru Test Et</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="garaj">
+      <div class="container">
+        <h2 class="sec-title">Öne Çıkan Makineler</h2>
+        <p class="sec-sub">Mühendislik ve hızın sınırlarını zorlayan modeller</p>
+        <div class="grid">
+          <div class="card">
+            <span class="spec-tag">V12 Atmosferik</span>
+            <h3>İtalyan Pist Efsanesi</h3>
+            <p>Keskin hatları, yüksek devir çeviren atmosferik motoru ve yere basma kuvvetiyle pist odaklı tasarım.</p>
+            <div class="specs"><span>0-100: 2.8 sn</span><span>830 HP</span></div>
+          </div>
+
+          <div class="card">
+            <span class="spec-tag">W16 Quad-Turbo</span>
+            <h3>Hiper Hız Canavarı</h3>
+            <p>Dört turbolu devasa motor bloğu ve lüks iç kabiniyle hem konforu hem de 400+ km/s hızı birleştirir.</p>
+            <div class="specs"><span>0-100: 2.4 sn</span><span>1500 HP</span></div>
+          </div>
+
+          <div class="card">
+            <span class="spec-tag">Flat-6 Twin-Turbo</span>
+            <h3>Alman Mühendisliği</h3>
+            <p>Günlük kullanıma uygun dengesi, kusursuz şasi kontrolü ve ikonik silüetiyle zamansız spor otomobil.</p>
+            <div class="specs"><span>0-100: 2.7 sn</span><span>650 HP</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dyno">
+      <div class="container">
+        <div class="sound-box">
+          <div style="flex: 1; min-width: 240px;">
+            <h2 class="sec-title" style="margin-bottom: 4px;">Canlı Devir (RPM) Simülatörü</h2>
+            <p class="sec-sub" style="margin-bottom: 0;" id="rpmText">Rölanti: 1.000 RPM</p>
+            <div class="rpm-bar"><div class="rpm-fill" id="rpmFill"></div></div>
+          </div>
+          <button class="rev-btn" onclick="revEngine()">Gaza Bas 🔥</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 APEX GARAGE • GitHub Pages için hazırlanmıştır.</p>
+    </div>
+  </footer>
+
+  <script>
+    let dropTimer = null;
+    function revEngine() {
+      const fill = document.getElementById('rpmFill');
+      const text = document.getElementById('rpmText');
+      const rpm = Math.floor(Math.random() * 2500) + 6500;
+      const pct = Math.min(100, Math.round((rpm / 9000) * 100));
+      fill.style.width = pct + '%';
+      text.textContent = `Maksimum Devir: ${rpm.toLocaleString('tr-TR')} RPM!`;
+      clearTimeout(dropTimer);
+      dropTimer = setTimeout(() => {
+        fill.style.width = '15%';
+        text.textContent = 'Rölanti: 1.000 RPM';
+      }, 1400);
+    }
+  </script>
+</body>
+</html>
